@@ -65,7 +65,7 @@ def register(connection_tuple,person = "customer"):
     except error as e:
         print(e)
         return
-    print(f"Registered successfully. Your customer ID is {generated_id}")
+    print(f"Registered successfully. Your {person.lower()} ID is {generated_id}")
 
 
 # Logs in or registers a customer.
@@ -101,16 +101,17 @@ def customer_login(connection_tuple):
 # Deletes an employee selected by the administrator.
 def delete_employee(connection_tuple):
     cursor = connection_tuple[1]
-    employee_id = input("Enter the employees ID to delete, press 0 to exit: ")
+    employee_id = input("Enter the employee ID to delete, press 0 to exit: ")
     if employee_id != "0":
-        try_cursor_execute(cursor, "select * from employee where e_id=%s", (employee_id,))
+        try_cursor_execute(cursor, "select * from employees where e_id=%s", (employee_id,))
         employee = cursor.fetchone()
+        name = employee[1]
         if not employee:
             print(f"Employee ID {employee_id} does not exist")
         else:
-            try_cursor_execute(cursor, "delete from employee where e_id=%s", (employee_id,))
+            try_cursor_execute(cursor, "delete from employees where e_id=%s", (employee_id,))
             connection_tuple[0].commit()
-            print(f"Deleted employee {employee_id}")
+            print(f"Deleted employee {name} ({employee_id})")
     
 
 

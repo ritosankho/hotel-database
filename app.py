@@ -101,7 +101,7 @@ def book(connection_tuple):
         booking_id = generate_booking_id()
         try_cursor_execute(cursor, "insert into bookings values (%s, %s, %s, %s, %s)", (booking_id, room_no, name, date.today(), duration,))
         connection_tuple[0].commit()
-        print(f"Checked in to room number {room_no}. Booking ID: {booking_id}")
+        print(f"Booked room number {room_no}. Booking ID: {booking_id}")
 
 # Cancels a booking by booking ID.
 def cancel_booking(connection_tuple):
